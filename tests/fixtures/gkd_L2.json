@@ -1,0 +1,29 @@
+{
+ "data": [
+  {
+   "DuyuruTarihi": "/Date(1796396961170)/",
+   "FirmaAdi": "ELES TARIM GIDA LİMİTED ŞİRKETİ-FATMA'NIN BAHÇESİ",
+   "Marka": "-",
+   "UrunAdi": "TEREYAĞI (500GR)",
+   "Uygunsuzluk": "% Yağ Oranının Düşük Olması",
+   "PartiSeriNo": "-",
+   "FirmaIl": "MANİSA",
+   "FirmaIlce": "TURGUTLU",
+   "UrunGrupAdi": "Süt ve Süt Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396760363)/",
+   "FirmaAdi": "AYR SÜT VE SÜT ÜRÜNLERİ İTHALAT İHRACAT SANAYİ TİCARET LİMİTED ŞİRKETİ",
+   "Marka": "A.Y.R.",
+   "UrunAdi": "YARIM YAĞLI TAZE KAŞAR PEYNİRİ",
+   "Uygunsuzluk": "Eritme Tuzu Tespiti",
+   "PartiSeriNo": "PN/2",
+   "FirmaIl": "KARS",
+   "FirmaIlce": "MERKEZ",
+   "UrunGrupAdi": "Süt ve Süt Ürünleri"
+  }
+ ],
+ "draw": 1,
+ "recordsTotal": 2,
+ "recordsFiltered": 2
+}

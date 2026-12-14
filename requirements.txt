@@ -1,0 +1,9 @@
+# Streamlit Community Cloud için (web paneli)
+streamlit>=1.40
+pandas>=2.0
+folium>=0.15
+branca>=0.7
+jinja2>=3.1
+requests>=2.31
+tenacity>=8.2
+beautifulsoup4>=4.12

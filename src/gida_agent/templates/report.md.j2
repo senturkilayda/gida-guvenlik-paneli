@@ -1,0 +1,50 @@
+# {{ period_tr }} Gıda Güvenliği Raporu — {{ w.label }}
+
+Oluşturulma: {{ generated }} · Haritalar ve tam tablolar için aynı adlı `.html` dosyasını açın.
+
+## Özet
+
+| Gösterge | Bu dönem | Önceki dönem |
+|---|---:|---:|
+| Toplam kayıt | {{ stats.toplam_kayit }} | {{ stats.onceki_donem_toplam }} |
+{% for k, v in stats.tur_bazinda.items() -%}
+| {{ k }} | {{ v }} | {{ stats.onceki_tur_bazinda[k] }} |
+{% endfor -%}
+| RASFF: Türkiye menşeli | {{ stats.rasff_turkiye_menseli }} | |
+| FDA Class I | {{ stats.fda_class_I }} | |
+{% if summary %}
+### Yönetici özeti
+{{ summary }}
+{% endif %}
+## Türkiye
+{% if not (n_adult or n_health or n_nonc) %}
+> Bakanlık bu dönemde kamuoyu duyurusu yayımlamadı.{% if stats.tr_son_duyuru %} Son duyuru: {{ stats.tr_son_duyuru }}.{% endif %}
+{% endif %}
+**En çok kayıt olan iller:** {% for k, v in stats.tr_en_cok_il %}{{ k }} ({{ v }}){% if not loop.last %}, {% endif %}{% else %}kayıt yok{% endfor %}
+
+**Kategoriler:** {% for k, v in stats.tr_kategoriler %}{{ k }} ({{ v }}){% if not loop.last %}, {% endif %}{% else %}kayıt yok{% endfor %}
+
+### Taklit veya tağşiş ({{ n_adult }})
+{% for r in adult[:50] %}- {{ r.tarih }} · **{{ r.province }}** · {{ r.company }}{% if r.brand %} ({{ r.brand }}){% endif %} · {{ r.product }} → {{ r.issue }}
+{% else %}- Kayıt yok
+{% endfor %}
+### Sağlığı tehlikeye düşürecek ({{ n_health }})
+{% for r in health[:50] %}- {{ r.tarih }} · **{{ r.province }}** · {{ r.company }} · {{ r.product }} → {{ r.issue }}
+{% else %}- Kayıt yok
+{% endfor %}
+## Dünya
+
+**RASFF menşe ülkeler:** {% for k, v in stats.rasff_en_cok_mense %}{{ k }} ({{ v }}){% if not loop.last %}, {% endif %}{% else %}kayıt yok{% endfor %}
+
+### RASFF: Türkiye menşeli ({{ rasff_tr|length }})
+{% for r in rasff_tr %}- {{ r.tarih }} · {{ r.notifying_country }} · {{ r.product }} ({{ r.risk }})
+{% else %}- Yok
+{% endfor %}
+### FDA geri çağırmaları ({{ n_fda }})
+{% for r in fda[:30] %}- {{ r.tarih }} · {{ r.company }} · {{ r.risk }} · {{ r.issue }}
+{% else %}- Yok
+{% endfor %}
+## Mevzuat (Resmi Gazete)
+{% for r in regs %}- {{ r.tarih }} · [{{ r.product }}]({{ r.url }})
+{% else %}- Eşleşen başlık yok
+{% endfor %}

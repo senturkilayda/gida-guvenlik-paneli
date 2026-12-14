@@ -1,0 +1,29 @@
+{
+ "data": [
+  {
+   "DuyuruTarihi": "/Date(1796396399376)/",
+   "FirmaAdi": "DOĞAN KOZMETİK GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+   "Marka": "DİBLONG ",
+   "UrunAdi": "GİNSENG BONBONS 4 G",
+   "Uygunsuzluk": "İlaç Etken Maddesi Tespiti",
+   "PartiSeriNo": "25042026",
+   "FirmaIl": "İSTANBUL",
+   "FirmaIlce": "KAĞITHANE",
+   "UrunGrupAdi": "Şekerli Mamuller"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396009346)/",
+   "FirmaAdi": "EHLİ- ET & HOCA EFENDİ ET VE ET ÜRÜNLERİ-AYŞE NUR GÖREN",
+   "Marka": "EHLİ-ET ",
+   "UrunAdi": "DANA KAVURMA (1785 GR)",
+   "Uygunsuzluk": "Tek Tırnaklı Eti Tespiti",
+   "PartiSeriNo": "11.08.2026",
+   "FirmaIl": "MERSİN",
+   "FirmaIlce": "TOROSLAR",
+   "UrunGrupAdi": "Et ve Et Ürünleri"
+  }
+ ],
+ "draw": 1,
+ "recordsTotal": 2,
+ "recordsFiltered": 2
+}

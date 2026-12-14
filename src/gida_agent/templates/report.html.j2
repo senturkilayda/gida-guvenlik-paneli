@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ period_tr }} Gıda Güvenliği Raporu · {{ w.label }}</title>
+<style>
+ :root{--ink:#1d2430;--muted:#5b6575;--line:#e3e6eb;--bg:#f7f8fa;--acc:#b8322a;--acc2:#7a3e9d}
+ *{box-sizing:border-box} body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+ header{background:#fff;border-bottom:1px solid var(--line);padding:28px 32px}
+ header h1{margin:0 0 4px;font-size:24px} header p{margin:0;color:var(--muted)}
+ main{max-width:1200px;margin:0 auto;padding:24px 32px 64px}
+ section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:0 0 20px}
+ h2{font-size:18px;margin:0 0 12px} h3{font-size:15px;margin:18px 0 8px;color:var(--muted)}
+ .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+ .kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+ .kpi b{display:block;font-size:26px} .kpi span{color:var(--muted);font-size:13px}
+ .kpi small{color:var(--muted)}
+ table{width:100%;border-collapse:collapse;font-size:13px} th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+ th{background:var(--bg);position:sticky;top:0} .scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+ .tag{display:inline-block;padding:1px 7px;border-radius:10px;background:#fbeceb;color:var(--acc);font-size:12px;white-space:nowrap}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:800px){.two{grid-template-columns:1fr}}
+ ol{margin:0;padding-left:20px} .note{color:var(--muted);font-size:13px} .map{height:520px} .map iframe{height:520px!important}
+ a{color:var(--acc2)}
+</style></head><body>
+<header>
+ <h1>{{ period_tr }} Gıda Güvenliği Raporu</h1>
+ <p>Dönem: <b>{{ w.label }}</b> · Oluşturulma: {{ generated }} (Europe/Istanbul)</p>
+</header>
+<main>
+
+<section>
+ <h2>Özet</h2>
+ <div class="kpis">
+  <div class="kpi"><b>{{ stats.toplam_kayit }}</b><span>Toplam kayıt</span><br><small>önceki dönem: {{ stats.onceki_donem_toplam }}</small></div>
+  {% for k, v in stats.tur_bazinda.items() %}
+  <div class="kpi"><b>{{ v }}</b><span>{{ k }}</span><br><small>önceki: {{ stats.onceki_tur_bazinda[k] }}</small></div>
+  {% endfor %}
+  <div class="kpi"><b>{{ stats.rasff_turkiye_menseli }}</b><span>RASFF: Türkiye menşeli bildirim</span></div>
+  <div class="kpi"><b>{{ stats.fda_class_I }}</b><span>FDA Class I geri çağırma</span></div>
+ </div>
+ {% if summary %}<h3>Yönetici özeti (LLM, sayılar doğrulandı)</h3><p>{{ summary }}</p>{% endif %}
+</section>
+
+<section>
+ <h2>Türkiye haritası — il bazında uygunsuzluklar</h2>
+ {% if not (n_adult or n_health or n_nonc) %}<p class="tag" style="display:block;padding:8px 12px;border-radius:6px;white-space:normal">Bakanlık bu dönemde kamuoyu duyurusu yayımlamadı.{% if stats.tr_son_duyuru %} Son duyuru: {{ stats.tr_son_duyuru }}.{% endif %} Bakanlık listeleri toplu olarak, düzensiz aralıklarla güncelliyor.</p>{% endif %}
+ <p class="note">Taklit/tağşiş, sağlığı tehlikeye düşürecek ve diğer uygunsuzluk listelerinin toplamı. İle tıklayınca ürünler görünür.</p>
+ <div class="map">{{ map_tr | safe }}</div>
+ <div class="two">
+  <div><h3>En çok kayıt olan iller</h3><ol>{% for k, v in stats.tr_en_cok_il %}<li>{{ k }} — {{ v }}</li>{% else %}<li>Kayıt yok</li>{% endfor %}</ol></div>
+  <div><h3>Uygunsuzluk kategorileri</h3><ol>{% for k, v in stats.tr_kategoriler %}<li>{{ k }} — {{ v }}</li>{% else %}<li>Kayıt yok</li>{% endfor %}</ol></div>
+  <div><h3>Ürün grupları</h3><ol>{% for k, v in stats.tr_urun_gruplari %}<li>{{ k }} — {{ v }}</li>{% else %}<li>Kayıt yok</li>{% endfor %}</ol></div>
+  <div><h3>Dönem içinde birden fazla kaydı olan firmalar</h3><ol>{% for k, v in stats.tr_tekrarlayan_firmalar %}<li>{{ k }} — {{ v }}</li>{% else %}<li>Yok</li>{% endfor %}</ol></div>
+ </div>
+</section>
+
+{% macro trtable(rows, n) %}
+ {% if rows %}<div class="scroll"><table><tr><th>Tarih</th><th>İl / İlçe</th><th>Firma</th><th>Marka</th><th>Ürün</th><th>Tespit</th><th>Kategori</th></tr>
+ {% for r in rows %}<tr><td>{{ r.tarih }}</td><td>{{ r.province }}{% if r.district %} / {{ r.district }}{% endif %}</td><td>{{ r.company }}</td><td>{{ r.brand }}</td><td>{{ r.product }}</td><td>{{ r.issue }}</td><td><span class="tag">{{ r.category }}</span></td></tr>{% endfor %}
+ </table></div>{% if n > limit %}<p class="note">İlk {{ limit }} kayıt gösteriliyor; tamamı CSV dosyasında ({{ n }}).</p>{% endif %}
+ {% else %}<p class="note">Bu dönemde kayıt yok.</p>{% endif %}
+{% endmacro %}
+
+<section><h2>Taklit veya tağşiş yapılan gıdalar ({{ n_adult }})</h2>{{ trtable(adult, n_adult) }}</section>
+<section><h2>Sağlığı tehlikeye düşürecek gıdalar ({{ n_health }})</h2>{{ trtable(health, n_health) }}</section>
+<section><h2>Diğer uygunsuzluklar ({{ n_nonc }})</h2>
+ <p class="note">Bakanlığın ikinci listesi: taklit/tağşiş dışındaki mevzuata aykırılıklar (ör. yağ oranı düşüklüğü).</p>
+ {{ trtable(nonc, n_nonc) }}</section>
+
+<section>
+ <h2>Dünya haritası — geri çağırmalar ve bildirimler (menşe ülke)</h2>
+ <p class="note">RASFF (AB) ve FDA (ABD) kayıtları. Menşei bilinmeyen RASFF bildirimleri haritada yer almaz.</p>
+ <div class="map">{{ map_world | safe }}</div>
+ <div class="two">
+  <div><h3>RASFF: en çok bildirim alan menşe ülkeler</h3><ol>{% for k, v in stats.rasff_en_cok_mense %}<li>{{ k }} — {{ v }}</li>{% else %}<li>Kayıt yok</li>{% endfor %}</ol></div>
+  <div><h3>RASFF: tehlike kategorileri</h3><ol>{% for k, v in stats.rasff_kategoriler %}<li>{{ k }} — {{ v }}</li>{% else %}<li>Kayıt yok</li>{% endfor %}</ol></div>
+ </div>
+</section>
+
+<section><h2>RASFF: Türkiye menşeli bildirimler ({{ rasff_tr|length }})</h2>
+ {% if rasff_tr %}<div class="scroll"><table><tr><th>Tarih</th><th>Bildiren ülke</th><th>Konu</th><th>Risk</th><th></th></tr>
+ {% for r in rasff_tr %}<tr><td>{{ r.tarih }}</td><td>{{ r.notifying_country }}</td><td>{{ r.product }}</td><td>{{ r.risk }}</td><td><a href="{{ r.url }}">kaynak</a></td></tr>{% endfor %}</table></div>
+ {% else %}<p class="note">Bu dönemde yok.</p>{% endif %}</section>
+
+<section><h2>RASFF: tüm bildirimler ({{ n_rasff }})</h2>
+ {% if rasff %}<div class="scroll"><table><tr><th>Tarih</th><th>Menşe</th><th>Bildiren</th><th>Konu</th><th>Ürün kategorisi</th><th>Risk</th><th>Tehlike</th></tr>
+ {% for r in rasff %}<tr><td>{{ r.tarih }}</td><td>{{ r.country }}</td><td>{{ r.notifying_country }}</td><td><a href="{{ r.url }}">{{ r.product }}</a></td><td>{{ r.product_group }}</td><td>{{ r.risk }}</td><td><span class="tag">{{ r.category }}</span></td></tr>{% endfor %}</table></div>
+ {% else %}<p class="note">Bu dönemde yok.</p>{% endif %}</section>
+
+<section><h2>ABD FDA gıda geri çağırmaları ({{ n_fda }})</h2>
+ <p class="note">openFDA verisi haftalık güncellenir; günlük raporda boş görünmesi normaldir.</p>
+ {% if fda %}<div class="scroll"><table><tr><th>Rapor tarihi</th><th>Firma</th><th>Ürün</th><th>Neden</th><th>Sınıf</th><th>Tehlike</th></tr>
+ {% for r in fda %}<tr><td>{{ r.tarih }}</td><td>{{ r.company }}</td><td>{{ r.product }}</td><td>{{ r.issue }}</td><td>{{ r.risk }}</td><td><span class="tag">{{ r.category }}</span></td></tr>{% endfor %}</table></div>
+ {% else %}<p class="note">Bu dönemde yok.</p>{% endif %}</section>
+
+<section><h2>Mevzuat — Resmi Gazete (gıda ile ilgili başlıklar)</h2>
+ {% if regs %}<ul>{% for r in regs %}<li>{{ r.tarih }} · <a href="{{ r.url }}">{{ r.product }}</a> <span class="note">({{ r.issue }})</span></li>{% endfor %}</ul>
+ {% else %}<p class="note">Bu dönemde anahtar kelimelerle eşleşen başlık yok.</p>{% endif %}</section>
+
+<section><h2>Yöntem ve sınırlamalar</h2>
+ <ul class="note">
+  <li>Türkiye verisi: Tarım ve Orman Bakanlığı Gıda Kamuoyu Duyurusu (guvenilirgida.tarimorman.gov.tr/gkd). Bakanlık ürün bazında ceza tutarı yayımlamıyor; kayıt türü (taklit/tağşiş, sağlığı tehlikeye düşürme, diğer uygunsuzluk) yaptırımın gerekçesini gösterir.</li>
+  <li>AB verisi: RASFF Window herkese açık bölümü (European Commission – RASFF, CC BY 4.0). Marka ve firma adları herkese açık değildir.</li>
+  <li>ABD verisi: openFDA food/enforcement. openFDA verisi doğrulanmamış kabul edilmelidir.</li>
+  <li>Kategoriler kural tabanlı atanır (classify.py); "Diğer" kategorisi kuralların kapsamadığı kayıtlardır.</li>
+  <li>Mevzuat filtresi anahtar kelime ile çalışır; ilgili bir başlık kaçabilir.</li>
+ </ul></section>
+</main></body></html>

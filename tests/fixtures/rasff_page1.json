@@ -1,0 +1,113 @@
+{
+ "totalPages": 1,
+ "totalElements": 4,
+ "notifications": [
+  {
+   "notifId": 892581,
+   "ecValidationDate": "11-12-2026 12:55:52",
+   "reference": "2026.11059",
+   "notifyingCountry": {
+    "organizationName": "Bulgaria",
+    "isoCode": "BG"
+   },
+   "subject": "Ochratoxin A in fried figs from Türkiye",
+   "productCategory": {
+    "description": "fruits and vegetables"
+   },
+   "productType": {
+    "description": "food"
+   },
+   "notificationClassification": {
+    "description": "border rejection notification"
+   },
+   "riskDecision": {
+    "description": "serious"
+   },
+   "originCountries": [
+    {
+     "organizationName": "Türkiye",
+     "isoCode": "TR"
+    }
+   ]
+  },
+  {
+   "notifId": 892245,
+   "ecValidationDate": "11-12-2026 10:06:53",
+   "reference": "2026.11040",
+   "notifyingCountry": {
+    "organizationName": "France",
+    "isoCode": "FR"
+   },
+   "subject": "Suspection of adulteration of food supplements with sibutramine",
+   "productCategory": {
+    "description": "dietetic foods, food supplements and fortified foods"
+   },
+   "productType": {
+    "description": "food"
+   },
+   "notificationClassification": {
+    "description": "information notification for attention"
+   },
+   "riskDecision": {
+    "description": "potentially serious"
+   },
+   "originCountries": []
+  },
+  {
+   "notifId": 892693,
+   "ecValidationDate": "11-12-2026 13:06:33",
+   "reference": "2026.11060",
+   "notifyingCountry": {
+    "organizationName": "France",
+    "isoCode": "FR"
+   },
+   "subject": "Listeria in dry sausage cheese",
+   "productCategory": {
+    "description": "meat and meat products (other than poultry)"
+   },
+   "productType": {
+    "description": "food"
+   },
+   "notificationClassification": {
+    "description": "alert notification"
+   },
+   "riskDecision": {
+    "description": "serious"
+   },
+   "originCountries": [
+    {
+     "organizationName": "France",
+     "isoCode": "FR"
+    }
+   ]
+  },
+  {
+   "notifId": 890187,
+   "ecValidationDate": "10-11-2026 17:31:18",
+   "reference": "2026.10728",
+   "notifyingCountry": {
+    "organizationName": "Belgium",
+    "isoCode": "BE"
+   },
+   "subject": "Salmonella in processed animal proteins (fishmeal) from the United Kingdom",
+   "productCategory": {
+    "description": "feed materials"
+   },
+   "productType": {
+    "description": "feed"
+   },
+   "notificationClassification": {
+    "description": "information notification for attention"
+   },
+   "riskDecision": {
+    "description": "not serious"
+   },
+   "originCountries": [
+    {
+     "organizationName": "United Kingdom",
+     "isoCode": "GB"
+    }
+   ]
+  }
+ ]
+}

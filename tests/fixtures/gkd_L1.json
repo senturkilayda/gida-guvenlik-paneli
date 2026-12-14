@@ -1,0 +1,95 @@
+{
+ "data": [
+  {
+   "DuyuruTarihi": "/Date(1796396968640)/",
+   "FirmaAdi": "ELES TARIM GIDA LİMİTED ŞİRKETİ-FATMA'NIN BAHÇESİ",
+   "Marka": "-",
+   "UrunAdi": "TEREYAĞI (1000 GR)",
+   "Uygunsuzluk": "Bitkisel Yağ Tespiti,</br></br>Süt Yağı Harici Yağ Tespiti",
+   "PartiSeriNo": "-",
+   "FirmaIl": "MANİSA",
+   "FirmaIlce": "TURGUTLU",
+   "UrunGrupAdi": "Süt ve Süt Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396925950)/",
+   "FirmaAdi": "TASF.HAL.AYBEY SÜT ÜRÜNLERİ GIDA SANAYİ TİCARET LİMİTED ŞİRKETİ",
+   "Marka": "ÇAVDAR KIZI TEREYAĞI",
+   "UrunAdi": "TEREYAĞI",
+   "Uygunsuzluk": "Bitkisel Yağ Tespiti",
+   "PartiSeriNo": "0189",
+   "FirmaIl": "AYDIN",
+   "FirmaIlce": "EFELER",
+   "UrunGrupAdi": "Süt ve Süt Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396882310)/",
+   "FirmaAdi": "AKPAK SÜT ÜRÜNLERİ İMALAT PAZARLAMA SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
+   "Marka": "VAKFIKEBİR TADINDA",
+   "UrunAdi": "TAZE KAŞAR PEYNİRİ-2000 GR",
+   "Uygunsuzluk": "Bitkisel Yağ Tespiti,</br></br>Eritme Tuzu Tespiti",
+   "PartiSeriNo": "STT: 13.09.2026",
+   "FirmaIl": "İZMİR",
+   "FirmaIlce": "BORNOVA",
+   "UrunGrupAdi": "Süt ve Süt Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396416370)/",
+   "FirmaAdi": "FISTIKSAN GIDA SANAYİ VE DIŞ TİCARET ANONİM ŞİRKETİ",
+   "Marka": "HAMUN ",
+   "UrunAdi": "TEREYAĞLI FISTIKLI MİDYE BAKLAVA",
+   "Uygunsuzluk": "Ay Çekirdeği Tespiti",
+   "PartiSeriNo": "STT:29.03.2025",
+   "FirmaIl": "İSTANBUL",
+   "FirmaIlce": "BAĞCILAR",
+   "UrunGrupAdi": "Pastacılık Ürünleri ve Tatlılar"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396364220)/",
+   "FirmaAdi": "YUSUF DENİZ FUARCILIK ORGANİZASYON GIDA TURİZM İNŞAAT OTOMOTİV EMLAK İTHALAT İHRACAT LİMİTED ŞİRKETİ",
+   "Marka": "-",
+   "UrunAdi": "DANA ETLİ SUCUK",
+   "Uygunsuzluk": "Kanatlı Eti Tespiti",
+   "PartiSeriNo": "-",
+   "FirmaIl": "MALATYA",
+   "FirmaIlce": "BATTALGAZİ",
+   "UrunGrupAdi": "Et ve Et Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396204366)/",
+   "FirmaAdi": "EGE ET VE ET ÜRÜNLERİ-MEHMET BIRAKOĞLU",
+   "Marka": "SOYLU",
+   "UrunAdi": "DANA SUCUK",
+   "Uygunsuzluk": "Kanatlı Eti Tespiti,</br></br>Sakatat (Baş Eti) Tespiti,</br></br>Sakatat (Dil) Tespiti",
+   "PartiSeriNo": "STT:25.09.2026",
+   "FirmaIl": "ADANA",
+   "FirmaIlce": "SEYHAN",
+   "UrunGrupAdi": "Et ve Et Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396120613)/",
+   "FirmaAdi": "MEGA ÇINAR GRUP-HAYDAR AŞILIOĞLU",
+   "Marka": "GOLDMEG",
+   "UrunAdi": "PİLİÇ KÖFTE",
+   "Uygunsuzluk": "Mekanik Ayrılmış Kanatlı Eti Tespiti",
+   "PartiSeriNo": "562",
+   "FirmaIl": "ANKARA",
+   "FirmaIlce": "YENİMAHALLE",
+   "UrunGrupAdi": "Et ve Et Ürünleri"
+  },
+  {
+   "DuyuruTarihi": "/Date(1796396062496)/",
+   "FirmaAdi": "BİRÇAĞ ET ÜRÜNLERİ GIDA SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+   "Marka": "-",
+   "UrunAdi": "TAVUK MİSKET KÖFTE",
+   "Uygunsuzluk": "Mekanik Ayrılmış Kanatlı Eti Tespiti",
+   "PartiSeriNo": "-",
+   "FirmaIl": "ANKARA",
+   "FirmaIlce": "ÇUBUK",
+   "UrunGrupAdi": "Et ve Et Ürünleri"
+  }
+ ],
+ "draw": 1,
+ "recordsTotal": 8,
+ "recordsFiltered": 8
+}

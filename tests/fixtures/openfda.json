@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "results": {
+   "skip": 0,
+   "limit": 3,
+   "total": 3
+  }
+ },
+ "results": [
+  {
+   "recall_number": "H-0232-2027",
+   "report_date": "20261202",
+   "recall_initiation_date": "20261010",
+   "classification": "Class I",
+   "status": "Ongoing",
+   "recalling_firm": "NATURAL FOOD INGREDIENTS INC",
+   "city": "Corona",
+   "state": "CA",
+   "country": "United States",
+   "product_description": "Organic Fine Date Powder; Bulk packaging",
+   "reason_for_recall": "Organic Date Powder positive for Salmonella",
+   "distribution_pattern": "6 direct accounts",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "event_id": "1"
+  },
+  {
+   "recall_number": "",
+   "report_date": "20261202",
+   "recall_initiation_date": "20261116",
+   "classification": "Class II",
+   "status": "Ongoing",
+   "recalling_firm": "REPUBLIC OF TEA",
+   "city": "Nashville",
+   "state": "IL",
+   "country": "United States",
+   "product_description": "The Republic of Tea Decaf Comfort and Joy Holiday Spice Blend UPC 742676401100",
+   "reason_for_recall": "May contain Cranberry Spice Hibiscus herbal tea instead of the tea blend labeled on the tin.",
+   "distribution_pattern": "Nationwide and Canada",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "event_id": "2"
+  },
+  {
+   "recall_number": "H-0231-2027",
+   "report_date": "20261202",
+   "recall_initiation_date": "20261031",
+   "classification": "Class II",
+   "status": "Completed",
+   "recalling_firm": "Salazar Tortilleria, LLC",
+   "city": "Rifle",
+   "state": "CO",
+   "country": "United States",
+   "product_description": "Tortilleria Salazar Flour Tortillas",
+   "reason_for_recall": "The ingredients statement declares flour but not wheat.",
+   "distribution_pattern": "CO",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "event_id": "3"
+  }
+ ]
+}
