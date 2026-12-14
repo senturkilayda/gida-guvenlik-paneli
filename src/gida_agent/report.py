@@ -162,9 +162,9 @@ def render(con, w: Window, out_dir: Path, use_llm: bool = True) -> dict[str, Pat
         "fda": _rows(fda, ["company", "product", "issue", "risk", "category"]) if not fda.empty else [], "n_fda": len(fda),
         "regs": _rows(regs, ["product", "issue", "url"]) if not regs.empty else [],
         "map_tr": _embed(maps.turkey_map(tr_all if not tr_all.empty else pd.DataFrame(columns=["province"]),
-                                  "TR uygunsuzlukları")),
+                                  "Ürün sayısı (il)")),
         "map_world": _embed(maps.world_map(recalls if not recalls.empty else pd.DataFrame(columns=["country", "source", "issue"]),
-                                    "Geri çağırmalar")),
+                                    "Kayıt sayısı (menşe ülke)")),
     }
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]))
     out_dir = out_dir / w.period

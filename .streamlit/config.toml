@@ -1,0 +1,33 @@
+# Sade tema: beyaz zemin, nötr griler, tek vurgu rengi koyu kırmızı.
+# Tasarım yalnızca buradan gelir; uygulamada özel CSS yoktur.
+[theme]
+base = "light"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+baseFontSize = 15
+headingFontSizes = ["30px", "20px", "16px", "15px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.9rem"
+metricValueFontWeight = 650
+primaryColor = "#9B1C1C"
+linkColor = "#9B1C1C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F7F9"
+textColor = "#1F2328"
+borderColor = "#E3E6EA"
+redColor = "#9B1C1C"
+grayColor = "#6B7280"
+baseRadius = "0.5rem"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+chartCategoricalColors = ["#9B1C1C", "#4B5563", "#B8BEC6", "#D97777", "#1F2328"]
+chartSequentialColors = ["#FDF2F2", "#FBE0E0", "#F6C4C4", "#EE9C9C", "#E07171", "#CC4B4B", "#B42F2F", "#9B1C1C", "#7A1515", "#5A0F0F"]
+
+[theme.sidebar]
+backgroundColor = "#F6F7F9"
+
+[server]
+headless = true

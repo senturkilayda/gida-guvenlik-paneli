@@ -1,5 +1,5 @@
 # Streamlit Community Cloud için (web paneli)
-streamlit>=1.40
+streamlit>=1.57
 pandas>=2.0
 folium>=0.15
 branca>=0.7
