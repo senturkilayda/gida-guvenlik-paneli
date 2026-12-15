@@ -1,36 +1,36 @@
 {
- "generated": "2026-12-15T00:52+03:00",
+ "generated": "2026-12-15T11:23+03:00",
  "counts": {
-  "RASFF": 969,
+  "RASFF": 971,
   "TR_GKD": 597,
   "OPENFDA": 182,
   "RESMI_GAZETE": 3
  },
  "tr_son_duyuru": "2026-12-04T18:09:28.640000+03:00",
  "runs": {
-  "OPENFDA": "2026-12-14T23:17:32",
-  "RASFF": "2026-12-14T23:17:30",
-  "RESMI_GAZETE": "2026-12-14T23:17:35",
-  "TR_GKD": "2026-12-14T23:17:19"
+  "OPENFDA": "2026-12-15T11:23:15",
+  "RASFF": "2026-12-15T11:23:14",
+  "RESMI_GAZETE": "2026-12-15T11:23:15",
+  "TR_GKD": "2026-12-15T11:23:12"
  },
  "last_status": {
   "OPENFDA": {
-   "started": "2026-12-14T23:17:32",
+   "started": "2026-12-15T11:23:15",
    "ok": true,
    "message": null
   },
   "RASFF": {
-   "started": "2026-12-14T23:17:30",
+   "started": "2026-12-15T11:23:14",
    "ok": true,
    "message": null
   },
   "RESMI_GAZETE": {
-   "started": "2026-12-14T23:17:35",
+   "started": "2026-12-15T11:23:15",
    "ok": true,
    "message": null
   },
   "TR_GKD": {
-   "started": "2026-12-14T23:17:19",
+   "started": "2026-12-15T11:23:12",
    "ok": true,
    "message": null
   }
